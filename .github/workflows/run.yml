@@ -1,0 +1,41 @@
+name: 刷步数
+
+on:
+  schedule:
+    - cron: '16 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout codes
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.PAT }}
+
+      - name: 初始化Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+
+      - name: 开始
+        env:
+          CONFIG: ${{ secrets.CONFIG }}
+          AES_KEY: ${{ secrets.AES_KEY }}
+        run: |
+          pip3 install -r requirements.txt
+          python3 main.py 2>&1 | tee mi_result.txt
+
+      - name: 保存输出
+        if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add mi_result.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "ci: result $(date +%s)"
+          git push https://x-access-token:${{ secrets.PAT }}@github.com/${{ github.repository }}.git HEAD:master || true
