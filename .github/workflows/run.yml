@@ -1,8 +1,11 @@
 name: 刷步数
 
 on:
+  # UTC 16:16 = 北京次日 00:16 主触发
+  # UTC 17:26 = 北京次日 01:26 兜底（GitHub 定时器常被跳过或严重延迟）
   schedule:
     - cron: '16 16 * * *'
+    - cron: '26 17 * * *'
   workflow_dispatch:
 
 permissions:
