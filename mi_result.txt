@@ -1,150 +1,32 @@
 AES_KEY未设置或者无效 无法使用加密保存功能
 多账号执行间隔：5.0
-[2026-12-23 00:00:44]
+[2026-12-23 09:07:53]
 [1/5]账号：132****2157
-执行异常:Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 540, in _make_request
-    response = conn.getresponse()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connection.py", line 664, in getresponse
-    httplib_response = super().getresponse()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/http/client.py", line 1423, in getresponse
-    response.begin()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/http/client.py", line 330, in begin
-    version, status, reason = self._read_status()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/http/client.py", line 291, in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/socket.py", line 717, in readinto
-    return self._sock.recv_into(b)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/ssl.py", line 1320, in recv_into
-    return self.read(nbytes, buffer)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/ssl.py", line 1176, in read
-    return self._sslobj.read(len, buffer)
-TimeoutError: The read operation timed out
+已设置为随机步数范围(17776~17776) 随机值:17776
+修改步数（17776）[success]
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
-    resp = conn.urlopen(
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 837, in urlopen
-    retries = retries.increment(
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/util/retry.py", line 519, in increment
-    raise reraise(type(error), error, _stacktrace)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/util/util.py", line 39, in reraise
-    raise value
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 783, in urlopen
-    response = self._make_request(
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 542, in _make_request
-    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
-    raise ReadTimeoutError(
-urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='api-user.zepp.com', port=443): Read timed out. (read timeout=5)
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/MiMotion-Daily/MiMotion-Daily/main.py", line 242, in run_single_account
-    exec_msg, success = runner.login_and_post_step(mn, mx)
-  File "/home/runner/work/MiMotion-Daily/MiMotion-Daily/main.py", line 213, in login_and_post_step
-    app_token = self.login()
-  File "/home/runner/work/MiMotion-Daily/MiMotion-Daily/main.py", line 183, in login
-    access_token, msg = zeppHelper.login_access_token(self.user, self.password)
-  File "/home/runner/work/MiMotion-Daily/MiMotion-Daily/util/zepp_helper.py", line 42, in login_access_token
-    r1 = requests.post(url1, data=cipher_data, headers=headers, allow_redirects=False, timeout=5)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/api.py", line 134, in post
-    return request("post", url, data=data, json=json, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/api.py", line 71, in request
-    return session.request(method=method, url=url, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
-    resp = self.send(prep, **send_kwargs)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
-    r = adapter.send(request, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/adapters.py", line 742, in send
-    raise ReadTimeout(e, request=request)
-requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='api-user.zepp.com', port=443): Read timed out. (read timeout=5)
-
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 540, in _make_request
-    response = conn.getresponse()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connection.py", line 664, in getresponse
-    httplib_response = super().getresponse()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/http/client.py", line 1423, in getresponse
-    response.begin()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/http/client.py", line 330, in begin
-    version, status, reason = self._read_status()
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/http/client.py", line 291, in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/socket.py", line 717, in readinto
-    return self._sock.recv_into(b)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/ssl.py", line 1320, in recv_into
-    return self.read(nbytes, buffer)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/ssl.py", line 1176, in read
-    return self._sslobj.read(len, buffer)
-TimeoutError: The read operation timed out
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
-    resp = conn.urlopen(
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 837, in urlopen
-    retries = retries.increment(
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/util/retry.py", line 519, in increment
-    raise reraise(type(error), error, _stacktrace)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/util/util.py", line 39, in reraise
-    raise value
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 783, in urlopen
-    response = self._make_request(
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 542, in _make_request
-    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
-    raise ReadTimeoutError(
-urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='api-user.zepp.com', port=443): Read timed out. (read timeout=5)
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/MiMotion-Daily/MiMotion-Daily/main.py", line 242, in run_single_account
-    exec_msg, success = runner.login_and_post_step(mn, mx)
-  File "/home/runner/work/MiMotion-Daily/MiMotion-Daily/main.py", line 213, in login_and_post_step
-    app_token = self.login()
-  File "/home/runner/work/MiMotion-Daily/MiMotion-Daily/main.py", line 183, in login
-    access_token, msg = zeppHelper.login_access_token(self.user, self.password)
-  File "/home/runner/work/MiMotion-Daily/MiMotion-Daily/util/zepp_helper.py", line 42, in login_access_token
-    r1 = requests.post(url1, data=cipher_data, headers=headers, allow_redirects=False, timeout=5)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/api.py", line 134, in post
-    return request("post", url, data=data, json=json, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/api.py", line 71, in request
-    return session.request(method=method, url=url, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
-    resp = self.send(prep, **send_kwargs)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
-    r = adapter.send(request, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/requests/adapters.py", line 742, in send
-    raise ReadTimeout(e, request=request)
-requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='api-user.zepp.com', port=443): Read timed out. (read timeout=5)
-
-[2026-12-23 00:00:55]
+[2026-12-23 09:08:02]
 [2/5]账号：298****.com
 已设置为随机步数范围(16776~16776) 随机值:16776
 修改步数（16776）[success]
 
-[2026-12-23 00:01:03]
+[2026-12-23 09:08:11]
 [3/5]账号：ww2****.com
 已设置为随机步数范围(15776~15776) 随机值:15776
 修改步数（15776）[success]
 
-[2026-12-23 00:01:13]
+[2026-12-23 09:08:20]
 [4/5]账号：171****.com
-登录提取的 access_token 无效：客户端登录失败：None登陆失败！
+已设置为随机步数范围(14776~14776) 随机值:14776
+修改步数（14776）[success]
 
-[2026-12-23 00:01:23]
+[2026-12-23 09:08:29]
 [5/5]账号：247****.com
 已设置为随机步数范围(13776~13776) 随机值:13776
 修改步数（13776）[success]
 
 
-执行账号总数5，成功：3，失败：2
+执行账号总数5，成功：5，失败：0
 未配置 PUSH_PLUS_TOKEN 跳过PUSHPLUS推送
-企业微信推送失败：markdown_v2.content exceed max length 4096. invalid Request Parameter, hint: [1797955314194172108525293], from ip: 3.42.157.93, more info at https://open.work.weixin.qq.com/devtool/query?e=40058
+企业微信推送完毕：ok
 未配置 TELEGRAM_BOT_TOKEN 或 TELEGRAM_CHAT_ID 跳过telegram推送
